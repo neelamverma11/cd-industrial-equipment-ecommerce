@@ -2,49 +2,86 @@ import { Link } from "react-router-dom";
 import products from "../data/products";
 import ProductCard from "../components/ProductCard";
 
-
 function Home() {
-  return (
-    <>
+  const categories = [
+    {
+      name: "Food Processing",
+      description: "Machines for food processing and manufacturing",
+      icon: "⚙️"
+    },
+    {
+      name: "Dairy Equipment",
+      description: "Equipment for dairy and milk processing",
+      icon: "🥛"
+    },
+    {
+      name: "Lab & Pharma",
+      description: "Laboratory and pharmaceutical equipment",
+      icon: "🧪"
+    },
+    {
+      name: "Sterilization",
+      description: "Autoclaves and sterilization equipment",
+      icon: "♨️"
+    }
+  ];
 
-      <section className="hero">
+  return (
+    <main>
+
+      {/* HERO */}
+
+      <section className="hero-section">
 
         <div className="container hero-content">
 
           <div className="hero-text">
 
-            <p className="hero-label">
-              INDUSTRIAL EQUIPMENT SOLUTIONS
-            </p>
+            <div className="hero-label">
+              PROFESSIONAL INDUSTRIAL EQUIPMENT
+            </div>
 
             <h1>
-              Reliable Equipment
+              Machinery Built
               <br />
-              For Modern Industries
+              For Your Business
             </h1>
 
             <p>
-              High-quality food processing, laboratory,
-              dairy and sterilization equipment designed
-              for industrial applications.
+              Quality industrial, laboratory, food processing
+              and dairy equipment for professional applications.
             </p>
 
             <div className="hero-buttons">
 
               <Link
                 to="/products"
-                className="primary-button"
+                className="hero-primary"
               >
                 Explore Products
               </Link>
 
               <Link
                 to="/enquiry"
-                className="secondary-button"
+                className="hero-secondary"
               >
-                Request a Quote
+                Request Quote
               </Link>
 
+            </div>
+
+          </div>
+
+          <div className="hero-machine">
+
+            <div className="machine-circle">
+              ⚙
+            </div>
+
+            <div className="machine-card">
+              <span>QUALITY</span>
+              <strong>INDUSTRIAL</strong>
+              <small>EQUIPMENT</small>
             </div>
 
           </div>
@@ -54,33 +91,88 @@ function Home() {
       </section>
 
 
-      <section className="products-section">
+      {/* TRUST BAR */}
+
+      <section className="trust-bar">
+
+        <div className="container trust-grid">
+
+          <div>
+            <strong>✓</strong>
+            Quality Equipment
+          </div>
+
+          <div>
+            <strong>✓</strong>
+            Custom Solutions
+          </div>
+
+          <div>
+            <strong>✓</strong>
+            Technical Support
+          </div>
+
+          <div>
+            <strong>✓</strong>
+            Pan India Delivery
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* CATEGORIES */}
+
+      <section className="home-section">
 
         <div className="container">
 
           <div className="section-heading">
 
-            <p>OUR PRODUCTS</p>
+            <div>
+              <span>SHOP BY CATEGORY</span>
 
-            <h2>
-              Industrial Equipment
-            </h2>
+              <h2>
+                Find Equipment For Your Industry
+              </h2>
+            </div>
 
-            <span>
-              Explore our range of processing,
-              laboratory and sterilization equipment.
-            </span>
+            <Link to="/products">
+              View All Categories →
+            </Link>
 
           </div>
 
 
-          <div className="product-grid">
+          <div className="category-grid">
 
-            {products.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-              />
+            {categories.map((category) => (
+
+              <Link
+                to="/products"
+                className="category-card"
+                key={category.name}
+              >
+
+                <div className="category-icon">
+                  {category.icon}
+                </div>
+
+                <div>
+                  <h3>{category.name}</h3>
+
+                  <p>
+                    {category.description}
+                  </p>
+
+                  <span>
+                    Explore →
+                  </span>
+                </div>
+
+              </Link>
+
             ))}
 
           </div>
@@ -90,52 +182,148 @@ function Home() {
       </section>
 
 
-      <section className="why-us">
+      {/* PROMOTIONAL BANNER */}
+
+      <section className="promo-section">
+
+        <div className="container">
+
+          <div className="promo-banner">
+
+            <div>
+
+              <span>
+                INDUSTRIAL SOLUTIONS
+              </span>
+
+              <h2>
+                Need a Machine
+                <br />
+                Designed for Your Requirement?
+              </h2>
+
+              <p>
+                Tell us your capacity, application and
+                technical requirement. We can help you
+                select the right equipment.
+              </p>
+
+              <Link to="/enquiry">
+                Get a Custom Quote →
+              </Link>
+
+            </div>
+
+            <div className="promo-graphic">
+              ⚙️
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* FEATURED PRODUCTS */}
+
+      <section className="home-section">
 
         <div className="container">
 
           <div className="section-heading">
 
-            <p>WHY CHOOSE US</p>
+            <div>
 
-            <h2>
-              Complete Industrial Solutions
-            </h2>
+              <span>
+                FEATURED PRODUCTS
+              </span>
+
+              <h2>
+                Popular Equipment
+              </h2>
+
+            </div>
+
+            <Link to="/products">
+              View All Products →
+            </Link>
 
           </div>
 
 
-          <div className="features">
+          <div className="product-grid">
+
+            {products.slice(0, 4).map((product) => (
+
+              <ProductCard
+                key={product.id}
+                product={product}
+              />
+
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* INDUSTRIES */}
+
+      <section className="industries-section">
+
+        <div className="container">
+
+          <div className="section-heading light">
 
             <div>
-              <h3>Quality Equipment</h3>
+
+              <span>
+                INDUSTRIES WE SERVE
+              </span>
+
+              <h2>
+                Equipment For Multiple Industries
+              </h2>
+
+            </div>
+
+          </div>
+
+
+          <div className="industry-grid">
+
+            <div>
+              <span>01</span>
+              <h3>Food Processing</h3>
               <p>
-                Equipment designed for reliable
-                industrial operation.
+                Processing machinery for food manufacturers.
               </p>
             </div>
 
             <div>
-              <h3>Customized Solutions</h3>
+              <span>02</span>
+              <h3>Dairy Industry</h3>
               <p>
-                Machine configurations can be
-                developed according to requirements.
+                Equipment for dairy processing and production.
               </p>
             </div>
 
             <div>
-              <h3>Technical Support</h3>
+              <span>03</span>
+              <h3>Pharmaceutical</h3>
               <p>
-                Technical assistance for equipment
-                selection and installation.
+                Laboratory and pharmaceutical equipment.
               </p>
             </div>
 
             <div>
-              <h3>Complete Documentation</h3>
+              <span>04</span>
+              <h3>Research & Laboratory</h3>
               <p>
-                Technical specifications and
-                product information.
+                Precision equipment for laboratory applications.
               </p>
             </div>
 
@@ -145,7 +333,132 @@ function Home() {
 
       </section>
 
-    </>
+
+      {/* WHY US */}
+
+      <section className="home-section">
+
+        <div className="container">
+
+          <div className="section-heading centered">
+
+            <span>
+              WHY CHOOSE US
+            </span>
+
+            <h2>
+              More Than Just Equipment
+            </h2>
+
+          </div>
+
+
+          <div className="benefits-grid">
+
+            <div>
+              <div className="benefit-icon">
+                ⚙️
+              </div>
+
+              <h3>
+                Quality Construction
+              </h3>
+
+              <p>
+                Equipment designed with industrial-grade
+                materials and components.
+              </p>
+            </div>
+
+
+            <div>
+              <div className="benefit-icon">
+                📐
+              </div>
+
+              <h3>
+                Customization
+              </h3>
+
+              <p>
+                Machine capacity and specifications can
+                be customized according to your requirement.
+              </p>
+            </div>
+
+
+            <div>
+              <div className="benefit-icon">
+                🛠️
+              </div>
+
+              <h3>
+                Technical Support
+              </h3>
+
+              <p>
+                Technical assistance before and after
+                equipment purchase.
+              </p>
+            </div>
+
+
+            <div>
+              <div className="benefit-icon">
+                🚚
+              </div>
+
+              <h3>
+                Delivery Support
+              </h3>
+
+              <p>
+                Delivery assistance for customers across India.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* ENQUIRY CTA */}
+
+      <section className="quote-section">
+
+        <div className="container quote-inner">
+
+          <div>
+
+            <span>
+              HAVE A REQUIREMENT?
+            </span>
+
+            <h2>
+              Tell Us What You Need
+            </h2>
+
+            <p>
+              Submit your product, capacity, quantity and
+              technical requirements. Our team will contact you.
+            </p>
+
+          </div>
+
+          <Link
+            to="/enquiry"
+            className="quote-button"
+          >
+            Request a Quote
+          </Link>
+
+        </div>
+
+      </section>
+
+    </main>
   );
 }
 

@@ -2,56 +2,60 @@ import { Link } from "react-router-dom";
 
 function ProductCard({ product }) {
   return (
-    <article className="product-card">
+    <article className="market-product-card">
 
-      <Link to={`/products/${product.slug}`}>
+      <Link
+        to={`/products/${product.slug}`}
+        className="product-image-wrapper"
+      >
 
-        <div className="product-image">
+        <img
+          src={product.image}
+          alt={product.name}
+        />
 
-          <img
-            src={product.image}
-            alt={product.name}
-          />
-
-          <span className="product-category">
-            {product.category}
-          </span>
-
-        </div>
+        <span className="product-tag">
+          {product.category}
+        </span>
 
       </Link>
 
-      <div className="product-content">
 
-        <p className="product-type">
+      <div className="market-product-content">
+
+        <small>
           {product.category}
-        </p>
+        </small>
 
-        <h3>{product.name}</h3>
+        <h3>
+          {product.name}
+        </h3>
 
-        <p className="product-description">
+        <p>
           {product.shortDescription}
         </p>
 
-        <div className="product-bottom">
+
+        <div className="product-card-footer">
 
           <div>
 
-            <small>
-              {product.priceLabel}
-            </small>
+            <span>
+              Starting from
+            </span>
 
-            <div className="product-price">
-              ₹{product.price.toLocaleString("en-IN")}
-            </div>
+            <strong>
+              ₹{Number(product.price).toLocaleString("en-IN")}
+            </strong>
 
           </div>
 
+
           <Link
             to={`/products/${product.slug}`}
-            className="view-button"
+            className="product-view"
           >
-            View
+            View Details
           </Link>
 
         </div>

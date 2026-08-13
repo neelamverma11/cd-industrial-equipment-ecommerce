@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import products from "../data/products";
 import ProductCard from "../components/ProductCard";
 
@@ -8,97 +8,111 @@ function Products() {
 
   const categories = [
     "All",
-    ...new Set(products.map((product) => product.category))
+    ...new Set(
+      products.map((product) => product.category)
+    )
   ];
 
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
+  const filteredProducts = products.filter((product) => {
+    const searchText = search.toLowerCase();
 
-      const matchesCategory =
-        category === "All" ||
-        product.category === category;
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchText) ||
+      product.category.toLowerCase().includes(searchText);
 
-      const searchText = search.toLowerCase();
+    const matchesCategory =
+      category === "All" ||
+      product.category === category;
 
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchText) ||
-        product.category.toLowerCase().includes(searchText) ||
-        product.shortDescription
-          .toLowerCase()
-          .includes(searchText);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [search, category]);
+    return matchesSearch && matchesCategory;
+  });
 
   return (
-    <main className="page">
+    <main className="catalogue-page">
 
       <div className="container">
 
-        <div className="page-heading">
-
-          <p>PRODUCT CATALOGUE</p>
-
-          <h1>Industrial Equipment</h1>
+        <div className="catalogue-header">
 
           <span>
-            Find the right equipment for your application.
+            INDUSTRIAL EQUIPMENT
           </span>
 
+          <h1>
+            Shop Equipment
+          </h1>
+
+          <p>
+            Browse our industrial, laboratory,
+            food processing and dairy equipment.
+          </p>
+
         </div>
 
 
-        <div className="catalogue-controls">
+        <div className="catalogue-layout">
 
-          <input
-            type="text"
-            placeholder="Search equipment..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+          <aside className="catalogue-sidebar">
 
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
+            <h3>
+              Categories
+            </h3>
+
             {categories.map((item) => (
-              <option key={item} value={item}>
+
+              <button
+                key={item}
+                className={
+                  category === item
+                    ? "category-filter active"
+                    : "category-filter"
+                }
+                onClick={() => setCategory(item)}
+              >
                 {item}
-              </option>
+              </button>
+
             ))}
-          </select>
 
-        </div>
-
-
-        <div className="results-info">
-          Showing {filteredProducts.length} product
-          {filteredProducts.length !== 1 ? "s" : ""}
-        </div>
+          </aside>
 
 
-        <div className="product-grid">
+          <div className="catalogue-products">
 
-          {filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-            />
-          ))}
+            <div className="catalogue-toolbar">
 
-        </div>
+              <input
+                type="text"
+                placeholder="Search equipment..."
+                value={search}
+                onChange={(e) =>
+                  setSearch(e.target.value)
+                }
+              />
+
+              <span>
+                {filteredProducts.length} Products
+              </span>
+
+            </div>
 
 
-        {filteredProducts.length === 0 && (
-          <div className="no-products">
-            <h2>No equipment found</h2>
+            <div className="product-grid">
 
-            <p>
-              Try another product name or category.
-            </p>
+              {filteredProducts.map((product) => (
+
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                />
+
+              ))}
+
+            </div>
+
           </div>
-        )}
+
+        </div>
 
       </div>
 
