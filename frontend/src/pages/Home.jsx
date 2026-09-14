@@ -1,89 +1,188 @@
 import { Link } from "react-router-dom";
+
 import products from "../data/products";
+
 import ProductCard from "../components/ProductCard";
 
+
+const categories = [
+
+  {
+    title: "Autoclaves",
+    icon: "♨️",
+    slug: "autoclave",
+    text: "Steam sterilizers for laboratory and pharmaceutical use",
+  },
+
+  {
+    title: "BOD Incubators",
+    icon: "🧪",
+    slug: "bod-incubator",
+    text: "Precision temperature-controlled laboratory incubators",
+  },
+
+  {
+    title: "Tofu Making Machines",
+    icon: "⚙️",
+    slug: "tofu-machine",
+    text: "Commercial tofu and soy food processing machines",
+  },
+
+  {
+    title: "Curd Making Incubators",
+    icon: "🥛",
+    slug: "curd-incubator",
+    text: "Controlled curd setting machines for dairy businesses",
+  },
+
+];
+
+
 function Home() {
-  const categories = [
-    {
-      name: "Food Processing",
-      description: "Machines for food processing and manufacturing",
-      icon: "⚙️"
-    },
-    {
-      name: "Dairy Equipment",
-      description: "Equipment for dairy and milk processing",
-      icon: "🥛"
-    },
-    {
-      name: "Lab & Pharma",
-      description: "Laboratory and pharmaceutical equipment",
-      icon: "🧪"
-    },
-    {
-      name: "Sterilization",
-      description: "Autoclaves and sterilization equipment",
-      icon: "♨️"
-    }
-  ];
 
   return (
-    <main>
 
-      {/* HERO */}
+    <>
 
-      <section className="hero-section">
+      {/* HERO SECTION */}
 
-        <div className="container hero-content">
+      <section className="hero-layout">
 
-          <div className="hero-text">
 
-            <div className="hero-label">
-              PROFESSIONAL INDUSTRIAL EQUIPMENT
-            </div>
+        {/* LEFT CATEGORY MENU */}
+
+        <aside className="side-menu">
+
+          <h3>
+            Product Categories
+          </h3>
+
+
+          {categories.map((category) => (
+
+            <Link
+              key={category.slug}
+              to={`/category/${category.slug}`}
+            >
+
+              <span>
+                {category.icon}
+              </span>
+
+              {category.title}
+
+              <b>
+                ›
+              </b>
+
+            </Link>
+
+          ))}
+
+
+          <Link
+            to="/enquiry"
+            className="all-categories"
+          >
+
+            All Products
+
+            <b>
+              →
+            </b>
+
+          </Link>
+
+        </aside>
+
+
+        {/* HERO */}
+
+        <div className="hero">
+
+
+          <div className="hero-copy">
+
+
+            <span className="eyebrow">
+
+              Professional Equipment Marketplace 🇮🇳
+
+            </span>
+
 
             <h1>
-              Machinery Built
+
+              Everything Your
               <br />
-              For Your Business
+
+              <span>
+                Business Needs
+              </span>
+
             </h1>
 
+
             <p>
-              Quality industrial, laboratory, food processing
-              and dairy equipment for professional applications.
+
+              Machines and equipment for
+              laboratories, pharmaceutical,
+              dairy and food-processing businesses.
+
             </p>
 
-            <div className="hero-buttons">
 
-              <Link
-                to="/products"
-                className="hero-primary"
-              >
-                Explore Products
-              </Link>
+            <Link
+              to="/enquiry"
+              className="primary-btn"
+            >
 
-              <Link
-                to="/enquiry"
-                className="hero-secondary"
-              >
-                Request Quote
-              </Link>
+              Send Product Enquiry →
+
+            </Link>
+
+
+            <div className="hero-stats">
+
+              <span>
+
+                <b>
+                  4+
+                </b>
+
+                Product Categories
+
+              </span>
+
+
+              <span>
+
+                <b>
+                  12+
+                </b>
+
+                Models
+
+              </span>
+
+
+              <span>
+
+                <b>
+                  100%
+                </b>
+
+                Enquiry Support
+
+              </span>
 
             </div>
 
           </div>
+
 
           <div className="hero-machine">
-
-            <div className="machine-circle">
-              ⚙
-            </div>
-
-            <div className="machine-card">
-              <span>QUALITY</span>
-              <strong>INDUSTRIAL</strong>
-              <small>EQUIPMENT</small>
-            </div>
-
+            ⚙️
           </div>
 
         </div>
@@ -91,374 +190,161 @@ function Home() {
       </section>
 
 
-      {/* TRUST BAR */}
 
-      <section className="trust-bar">
+      {/* BENEFITS */}
 
-        <div className="container trust-grid">
+      <section className="benefits">
 
-          <div>
-            <strong>✓</strong>
-            Quality Equipment
-          </div>
+        <div>
+          🚚
+          <b>Safe Delivery</b>
+          <small>Pan India</small>
+        </div>
 
-          <div>
-            <strong>✓</strong>
-            Custom Solutions
-          </div>
+        <div>
+          ↩️
+          <b>Easy Enquiry</b>
+          <small>Quick response</small>
+        </div>
 
-          <div>
-            <strong>✓</strong>
-            Technical Support
-          </div>
+        <div>
+          🛡️
+          <b>Quality Products</b>
+          <small>Business ready</small>
+        </div>
 
-          <div>
-            <strong>✓</strong>
-            Pan India Delivery
-          </div>
+        <div>
+          📄
+          <b>GST Invoice</b>
+          <small>For businesses</small>
+        </div>
 
+        <div>
+          🔒
+          <b>Secure Contact</b>
+          <small>Your details are protected</small>
         </div>
 
       </section>
+
 
 
       {/* CATEGORIES */}
 
-      <section className="home-section">
+      <section className="section">
 
-        <div className="container">
+        <div className="section-heading">
 
-          <div className="section-heading">
+          <div>
 
-            <div>
-              <span>SHOP BY CATEGORY</span>
+            <span className="section-label">
+              SHOP BY CATEGORY
+            </span>
 
-              <h2>
-                Find Equipment For Your Industry
-              </h2>
-            </div>
-
-            <Link to="/products">
-              View All Categories →
-            </Link>
-
-          </div>
-
-
-          <div className="category-grid">
-
-            {categories.map((category) => (
-
-              <Link
-                to="/products"
-                className="category-card"
-                key={category.name}
-              >
-
-                <div className="category-icon">
-                  {category.icon}
-                </div>
-
-                <div>
-                  <h3>{category.name}</h3>
-
-                  <p>
-                    {category.description}
-                  </p>
-
-                  <span>
-                    Explore →
-                  </span>
-                </div>
-
-              </Link>
-
-            ))}
+            <h2>
+              Explore Our Machines
+            </h2>
 
           </div>
 
         </div>
 
-      </section>
 
+        <div className="category-grid">
 
-      {/* PROMOTIONAL BANNER */}
+          {categories.map((category) => (
 
-      <section className="promo-section">
+            <Link
+              key={category.slug}
+              to={`/category/${category.slug}`}
+              className="category-card"
+            >
 
-        <div className="container">
+              <div className="category-icon">
+                {category.icon}
+              </div>
 
-          <div className="promo-banner">
-
-            <div>
-
-              <span>
-                INDUSTRIAL SOLUTIONS
-              </span>
-
-              <h2>
-                Need a Machine
-                <br />
-                Designed for Your Requirement?
-              </h2>
+              <h3>
+                {category.title}
+              </h3>
 
               <p>
-                Tell us your capacity, application and
-                technical requirement. We can help you
-                select the right equipment.
+                {category.text}
               </p>
 
-              <Link to="/enquiry">
-                Get a Custom Quote →
-              </Link>
+              <span>
+                Explore →
+              </span>
 
-            </div>
+            </Link>
 
-            <div className="promo-graphic">
-              ⚙️
-            </div>
-
-          </div>
+          ))}
 
         </div>
 
       </section>
+
 
 
       {/* FEATURED PRODUCTS */}
 
-      <section className="home-section">
+      {categories.map((category) => {
 
-        <div className="container">
+        const product = products.find(
+          (item) =>
+            item.slug === category.slug
+        );
 
-          <div className="section-heading">
+        return (
 
-            <div>
+          <section
+            className="section product-section"
+            key={category.slug}
+          >
 
-              <span>
-                FEATURED PRODUCTS
-              </span>
+            <div className="section-heading">
 
-              <h2>
-                Popular Equipment
-              </h2>
+              <div>
+
+                <span className="section-label">
+                  FEATURED
+                </span>
+
+                <h2>
+                  {category.title}
+                </h2>
+
+              </div>
+
+
+              <Link
+                to={`/category/${category.slug}`}
+                className="view-all"
+              >
+
+                View All →
+
+              </Link>
 
             </div>
 
-            <Link to="/products">
-              View All Products →
-            </Link>
 
-          </div>
-
-
-          <div className="product-grid">
-
-            {products.slice(0, 4).map((product) => (
+            <div className="product-grid">
 
               <ProductCard
-                key={product.id}
                 product={product}
               />
 
-            ))}
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* INDUSTRIES */}
-
-      <section className="industries-section">
-
-        <div className="container">
-
-          <div className="section-heading light">
-
-            <div>
-
-              <span>
-                INDUSTRIES WE SERVE
-              </span>
-
-              <h2>
-                Equipment For Multiple Industries
-              </h2>
-
             </div>
 
-          </div>
+          </section>
 
+        );
 
-          <div className="industry-grid">
+      })}
 
-            <div>
-              <span>01</span>
-              <h3>Food Processing</h3>
-              <p>
-                Processing machinery for food manufacturers.
-              </p>
-            </div>
+    </>
 
-            <div>
-              <span>02</span>
-              <h3>Dairy Industry</h3>
-              <p>
-                Equipment for dairy processing and production.
-              </p>
-            </div>
-
-            <div>
-              <span>03</span>
-              <h3>Pharmaceutical</h3>
-              <p>
-                Laboratory and pharmaceutical equipment.
-              </p>
-            </div>
-
-            <div>
-              <span>04</span>
-              <h3>Research & Laboratory</h3>
-              <p>
-                Precision equipment for laboratory applications.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* WHY US */}
-
-      <section className="home-section">
-
-        <div className="container">
-
-          <div className="section-heading centered">
-
-            <span>
-              WHY CHOOSE US
-            </span>
-
-            <h2>
-              More Than Just Equipment
-            </h2>
-
-          </div>
-
-
-          <div className="benefits-grid">
-
-            <div>
-              <div className="benefit-icon">
-                ⚙️
-              </div>
-
-              <h3>
-                Quality Construction
-              </h3>
-
-              <p>
-                Equipment designed with industrial-grade
-                materials and components.
-              </p>
-            </div>
-
-
-            <div>
-              <div className="benefit-icon">
-                📐
-              </div>
-
-              <h3>
-                Customization
-              </h3>
-
-              <p>
-                Machine capacity and specifications can
-                be customized according to your requirement.
-              </p>
-            </div>
-
-
-            <div>
-              <div className="benefit-icon">
-                🛠️
-              </div>
-
-              <h3>
-                Technical Support
-              </h3>
-
-              <p>
-                Technical assistance before and after
-                equipment purchase.
-              </p>
-            </div>
-
-
-            <div>
-              <div className="benefit-icon">
-                🚚
-              </div>
-
-              <h3>
-                Delivery Support
-              </h3>
-
-              <p>
-                Delivery assistance for customers across India.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* ENQUIRY CTA */}
-
-      <section className="quote-section">
-
-        <div className="container quote-inner">
-
-          <div>
-
-            <span>
-              HAVE A REQUIREMENT?
-            </span>
-
-            <h2>
-              Tell Us What You Need
-            </h2>
-
-            <p>
-              Submit your product, capacity, quantity and
-              technical requirements. Our team will contact you.
-            </p>
-
-          </div>
-
-          <Link
-            to="/enquiry"
-            className="quote-button"
-          >
-            Request a Quote
-          </Link>
-
-        </div>
-
-      </section>
-
-    </main>
   );
 }
 

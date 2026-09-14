@@ -1,56 +1,45 @@
 import { Routes, Route } from "react-router-dom";
 
-import Navbar from "./components/Navbar";
+import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 import Home from "./pages/Home";
-import Products from "./pages/Products";
+import Category from "./pages/Category";
 import ProductDetails from "./pages/ProductDetails";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
 import Enquiry from "./pages/Enquiry";
 
 function App() {
   return (
-    <>
-      <Navbar />
+    <div className="app">
 
-      <Routes>
+      <Header />
 
-        <Route
-          path="/"
-          element={<Home />}
-        />
+      <main>
+        <Routes>
 
-        <Route
-          path="/products"
-          element={<Products />}
-        />
+          <Route path="/" element={<Home />} />
 
-        <Route
-          path="/products/:slug"
-          element={<ProductDetails />}
-        />
+          <Route
+            path="/category/:categorySlug"
+            element={<Category />}
+          />
 
-        <Route
-          path="/about"
-          element={<About />}
-        />
+          <Route
+            path="/product/:productId"
+            element={<ProductDetails />}
+          />
 
-        <Route
-          path="/contact"
-          element={<Contact />}
-        />
+          <Route
+            path="/enquiry"
+            element={<Enquiry />}
+          />
 
-        <Route
-          path="/enquiry"
-          element={<Enquiry />}
-        />
-
-      </Routes>
+        </Routes>
+      </main>
 
       <Footer />
-    </>
+
+    </div>
   );
 }
 

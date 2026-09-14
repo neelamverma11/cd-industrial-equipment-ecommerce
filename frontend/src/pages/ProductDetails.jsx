@@ -1,348 +1,368 @@
-import { Link, useParams } from "react-router-dom";
-import { useState } from "react";
+import {
+  useState
+} from "react";
+
+import {
+  Link,
+  useParams,
+  useNavigate
+} from "react-router-dom";
+
 import products from "../data/products";
+
 
 function ProductDetails() {
 
-  const { slug } = useParams();
+  const { productId } =
+    useParams();
 
-  const product = products.find(
-    (item) => item.slug === slug
+  const navigate =
+    useNavigate();
+
+
+  const product =
+    products.find(
+      (item) =>
+        productId.startsWith(item.id)
+    );
+
+
+  const [
+    selectedCapacity,
+    setSelectedCapacity
+  ] = useState(
+    product?.capacities[0]
   );
 
-  const [activeTab, setActiveTab] =
-    useState("specifications");
 
   if (!product) {
+
     return (
-      <main className="page">
-        <div className="container">
-          <h1>Product Not Found</h1>
-        </div>
-      </main>
+
+      <div className="not-found">
+
+        <h2>
+          Product not found
+        </h2>
+
+        <Link to="/">
+          Go Home
+        </Link>
+
+      </div>
+
     );
+
   }
 
+
   return (
-    <main className="product-details">
 
-      <div className="container">
-
-        <div className="breadcrumb">
-          Home / Products / {product.name}
-        </div>
+    <div className="page">
 
 
-        <div className="product-detail-top">
+      {/* BREADCRUMB */}
 
-          <div className="large-product-image">
+      <div className="breadcrumb">
+
+        <Link to="/">
+          Home
+        </Link>
+
+        {" › "}
+
+        <Link
+          to={`/category/${product.slug}`}
+        >
+          {product.category}
+        </Link>
+
+        {" › "}
+
+        {product.title}
+
+      </div>
+
+
+
+      {/* PRODUCT DETAIL */}
+
+      <div className="detail-layout">
+
+
+        {/* IMAGE */}
+
+        <div className="gallery">
+
+          <span className="badge">
+            Made in India
+          </span>
+
+
+          <img
+            src={product.image}
+            alt={product.title}
+          />
+
+
+          <div className="thumbs">
 
             <img
               src={product.image}
-              alt={product.name}
+              alt="product"
+            />
+
+            <img
+              src={product.image}
+              alt="product"
+            />
+
+            <img
+              src={product.image}
+              alt="product"
             />
 
           </div>
 
-
-          <div className="product-summary">
-
-            <p className="category">
-              {product.category}
-            </p>
-
-            <h1>{product.name}</h1>
-
-            <p>
-              {product.description}
-            </p>
+        </div>
 
 
-            <div className="detail-price">
-              ₹{product.price.toLocaleString("en-IN")}
+
+        {/* PRODUCT INFORMATION */}
+
+        <div className="detail-content">
+
+
+          <span className="section-label">
+
+            {product.category}
+
+          </span>
+
+
+          <h1>
+            {product.title}
+          </h1>
+
+
+          <div className="rating big">
+
+            ★ ★ ★ ★ ★
+
+            <span>
+              {product.rating} / 5
+            </span>
+
+          </div>
+
+
+          <p className="lead">
+
+            {product.shortDescription}
+
+          </p>
+
+
+
+          {/* CAPACITY */}
+
+          <div className="capacity-box">
+
+            <h3>
+              Select Capacity / Model
+            </h3>
+
+
+            <div className="capacity-options">
+
+              {product.capacities.map(
+                (capacity) => (
+
+                  <button
+
+                    key={capacity.name}
+
+                    className={
+                      selectedCapacity.name ===
+                      capacity.name
+                        ? "selected"
+                        : ""
+                    }
+
+                    onClick={() =>
+                      setSelectedCapacity(
+                        capacity
+                      )
+                    }
+
+                  >
+
+                    <b>
+                      {capacity.name}
+                    </b>
+
+                    <span>
+                      {capacity.price}
+                    </span>
+
+                  </button>
+
+                )
+              )}
+
             </div>
 
-            <p className="price-note">
-              {product.priceLabel}. Final price depends
-              on selected model, capacity and customization.
-            </p>
+          </div>
 
 
-            <div className="product-actions">
 
-              <Link
-                to={`/enquiry?product=${product.slug}`}
-                className="primary-button"
-              >
-                Request Quote
-              </Link>
+          {/* PRICE */}
 
-              <a
-                href="#specifications"
-                className="outline-button"
-              >
-                View Specifications
-              </a>
+          <div className="detail-price">
 
-            </div>
+            {selectedCapacity.price}
+
+          </div>
+
+
+          <p className="small-note">
+
+            Final price can vary based on
+            configuration, customization and GST.
+
+          </p>
+
+
+
+          {/* ENQUIRY BUTTON */}
+
+          <button
+
+            className="primary-btn enquiry-btn"
+
+            onClick={() =>
+
+              navigate(
+                `/enquiry?product=${encodeURIComponent(
+                  product.title
+                )}&capacity=${encodeURIComponent(
+                  selectedCapacity.name
+                )}`
+              )
+
+            }
+
+          >
+
+            Send Enquiry for This Machine
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+
+      {/* SPECIFICATIONS */}
+
+      <section className="product-tabs">
+
+
+        <div className="tab">
+
+          <h2>
+            Product Specifications
+          </h2>
+
+
+          <table>
+
+            <tbody>
+
+              {product.specifications.map(
+                ([key, value]) => (
+
+                  <tr key={key}>
+
+                    <th>
+                      {key}
+                    </th>
+
+                    <td>
+                      {value}
+                    </td>
+
+                  </tr>
+
+                )
+              )}
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+
+
+        {/* COMPONENTS */}
+
+        <div className="tab">
+
+          <h2>
+            Components
+          </h2>
+
+
+          <div className="component-grid">
+
+            {product.components.map(
+              (component) => (
+
+                <div key={component}>
+
+                  ✓ {component}
+
+                </div>
+
+              )
+            )}
 
           </div>
 
         </div>
 
 
-        <section className="models-section">
 
-          <h2>Available Models</h2>
+        {/* DESCRIPTION */}
 
-          <div className="models-grid">
+        <div className="tab">
 
-            {product.models.map((model) => (
+          <h2>
+            Detailed Description
+          </h2>
 
-              <div
-                className="model-card"
-                key={model.name}
-              >
 
-                <h3>{model.name}</h3>
+          <p>
+            {product.details}
+          </p>
 
-                <p>
-                  Capacity:
-                  <strong>{model.capacity}</strong>
-                </p>
 
-                <div className="model-price">
-                  ₹{model.price.toLocaleString("en-IN")}
-                </div>
+          <p>
 
-                <Link
-                  to={`/enquiry?product=${product.slug}&model=${model.name}`}
-                  className="small-button"
-                >
-                  Enquire
-                </Link>
+            Contact us for custom capacity,
+            installation, training, quotation
+            and bulk requirements.
 
-              </div>
+          </p>
 
-            ))}
+        </div>
 
-          </div>
+      </section>
 
-        </section>
+    </div>
 
-
-        <section
-          className="detail-information"
-          id="specifications"
-        >
-
-          <div className="detail-tabs">
-
-            <button
-              className={
-                activeTab === "specifications"
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                setActiveTab("specifications")
-              }
-            >
-              Specifications
-            </button>
-
-            <button
-              className={
-                activeTab === "structure"
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                setActiveTab("structure")
-              }
-            >
-              Structure
-            </button>
-
-            <button
-              className={
-                activeTab === "working"
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                setActiveTab("working")
-              }
-            >
-              Working
-            </button>
-
-            <button
-              className={
-                activeTab === "applications"
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                setActiveTab("applications")
-              }
-            >
-              Applications
-            </button>
-
-            <button
-              className={
-                activeTab === "features"
-                  ? "active"
-                  : ""
-              }
-              onClick={() =>
-                setActiveTab("features")
-              }
-            >
-              Features
-            </button>
-
-          </div>
-
-
-          {activeTab === "specifications" && (
-
-            <div className="spec-table">
-
-              {Object.entries(
-                product.specifications
-              ).map(([key, value]) => (
-
-                <div
-                  className="spec-row"
-                  key={key}
-                >
-
-                  <strong>{key}</strong>
-
-                  <span>{value}</span>
-
-                </div>
-
-              ))}
-
-            </div>
-
-          )}
-
-
-          {activeTab === "structure" && (
-
-            <div className="information-panel">
-
-              <h2>Machine Structure</h2>
-
-              <ul>
-
-                {product.structure.map(
-                  (item, index) => (
-                    <li key={index}>
-                      {item}
-                    </li>
-                  )
-                )}
-
-              </ul>
-
-            </div>
-
-          )}
-
-
-          {activeTab === "working" && (
-
-            <div className="information-panel">
-
-              <h2>Working Principle</h2>
-
-              <p>
-                {product.working}
-              </p>
-
-            </div>
-
-          )}
-
-
-          {activeTab === "applications" && (
-
-            <div className="application-grid">
-
-              {product.applications.map(
-                (application, index) => (
-
-                  <div key={index}>
-                    {application}
-                  </div>
-
-                )
-              )}
-
-            </div>
-
-          )}
-
-
-          {activeTab === "features" && (
-
-            <div className="application-grid">
-
-              {product.features.map(
-                (feature, index) => (
-
-                  <div key={index}>
-                    {feature}
-                  </div>
-
-                )
-              )}
-
-            </div>
-
-          )}
-
-        </section>
-
-
-        <section className="quote-banner">
-
-          <div>
-
-            <p className="quote-label">
-              NEED A CUSTOM CONFIGURATION?
-            </p>
-
-            <h2>
-              Tell us exactly what you need.
-            </h2>
-
-            <p>
-              Submit your capacity, quantity,
-              delivery and technical requirements.
-              Our team can prepare a quotation.
-            </p>
-
-          </div>
-
-
-          <Link
-            to={`/enquiry?product=${product.slug}`}
-            className="primary-button"
-          >
-            Request Custom Quote
-          </Link>
-
-        </section>
-
-      </div>
-
-    </main>
   );
 }
 
