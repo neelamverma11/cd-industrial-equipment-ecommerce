@@ -1,0 +1,95 @@
+{
+  "id": "tofu-machine",
+  "category": "Food Processing Machines",
+  "title": "Automatic Tofu Making Machine",
+  "capacity": "25 Kg / Batch",
+  "price": "₹1,45,000",
+  "shortDescription": "Commercial tofu processing machine for efficient soy milk and tofu production.",
+  "details": "A modular tofu processing solution suitable for small businesses, food startups and commercial production.",
+  "specifications": [
+    [
+      "Capacity",
+      "25 Kg / Batch"
+    ],
+    [
+      "Material",
+      "Food Grade SS 304"
+    ],
+    [
+      "Operation",
+      "Semi / Automatic"
+    ],
+    [
+      "Motor",
+      "Industrial Grade"
+    ],
+    [
+      "Power",
+      "As per model"
+    ],
+    [
+      "Application",
+      "Tofu / Soy Food Production"
+    ],
+    [
+      "Estimated processing line footprint (L × W × H)",
+      "Approx. 4,000 × 1,600 × 2,400 mm"
+    ]
+  ],
+  "components": [
+    "Soy Milk Unit",
+    "Grinding Unit",
+    "Heating Tank",
+    "Filter",
+    "Tofu Press"
+  ],
+  "imageNote": null,
+  "gallery": [
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/tofu-machine-line.jpg",
+      "alt": "Tofu processing machine line"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/feed-hopper.png",
+      "alt": "Soybean feed hopper"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/grinder.png",
+      "alt": "Soybean grinder"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/cooking-tank.png",
+      "alt": "Tofu cooking tank"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/storage-tank.png",
+      "alt": "Soy milk storage tank"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/steam-boiler.png",
+      "alt": "Steam boiler"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/hydraulic-press.png",
+      "alt": "Tofu hydraulic press"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/tofu-mold.png",
+      "alt": "Tofu mould and cutting table"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/control-panel.png",
+      "alt": "Tofu machine control panel"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/air-compressor.png",
+      "alt": "Air compressor"
+    },
+    {
+      "src": "/catalog/tofu-machine/25-kg-batch/images/valve-piping.png",
+      "alt": "Tofu line valves and piping"
+    }
+  ],
+  "specificationDocument": "/catalog/tofu-machine/25-kg-batch/specification.docx",
+  "dimensionNotice": "Estimated dimensions are illustrative planning values only. Confirm final dimensions and ratings with the manufacturer before ordering or installation."
+}

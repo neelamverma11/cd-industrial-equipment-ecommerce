@@ -102,7 +102,7 @@ function Enquiry() {
 
 
       setStatus(
-        "Backend is not connected yet. We will connect MongoDB and Excel in the next step."
+        "We could not send your enquiry just now. Please try again or email support@machinemart.in."
       );
 
     }

@@ -1,0 +1,91 @@
+{
+  "id": "bod-incubator",
+  "category": "BOD Incubators",
+  "title": "BOD Incubator",
+  "capacity": "150 Litre",
+  "price": "₹95,000",
+  "shortDescription": "Precision temperature-controlled incubator for BOD testing, microbiology and laboratory applications.",
+  "details": "Provides stable low-temperature incubation for BOD analysis and other controlled laboratory tests.",
+  "specifications": [
+    [
+      "Temperature Range",
+      "5°C to 60°C"
+    ],
+    [
+      "Controller",
+      "Digital PID"
+    ],
+    [
+      "Inner Chamber",
+      "SS 304"
+    ],
+    [
+      "Insulation",
+      "PUF"
+    ],
+    [
+      "Power",
+      "230V AC"
+    ],
+    [
+      "Application",
+      "BOD / Microbiology"
+    ],
+    [
+      "Estimated usable inner chamber (W × D × H)",
+      "Approx. 500 × 500 × 600 mm (about 150 L geometric volume)"
+    ],
+    [
+      "Estimated overall cabinet size (W × D × H)",
+      "Approx. 700 × 700 × 900 mm"
+    ]
+  ],
+  "components": [
+    "Digital Controller",
+    "SS Chamber",
+    "Cooling System",
+    "Shelves",
+    "Door Gasket"
+  ],
+  "imageNote": null,
+  "gallery": [
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/bod-incubator-machine.png",
+      "alt": "BOD Incubator"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/chamber.png",
+      "alt": "BOD incubator chamber"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/insulated-door.png",
+      "alt": "BOD incubator insulated door"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/glass-viewing-window.png",
+      "alt": "BOD incubator glass viewing window"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/shelves-racks.png",
+      "alt": "BOD incubator shelves and racks"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/temperature-controller.png",
+      "alt": "BOD incubator temperature controller"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/temperature-sensor.png",
+      "alt": "BOD incubator temperature sensor"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/heating-element.png",
+      "alt": "BOD incubator heating element"
+    },
+    {
+      "src": "/catalog/bod-incubator/150-litre/images/control-panel.png",
+      "alt": "BOD incubator control panel"
+    }
+  ],
+  "specificationDocument": "/catalog/bod-incubator/150-litre/specification.docx",
+  "dimensionNotice": "Estimated dimensions are illustrative planning values only. Confirm final dimensions and ratings with the manufacturer before ordering or installation."
+}

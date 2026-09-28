@@ -1,9 +1,4 @@
 const products = [
-
-    // ------------------------------------------------
-    // AUTOCLAVE
-    // ------------------------------------------------
-
     {
         id: "autoclave",
         category: "Autoclaves",
@@ -14,25 +9,43 @@ const products = [
         shortDescription:
             "High quality steam sterilizer for laboratories, hospitals and pharmaceutical applications.",
 
-        image:
-            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+        image: "/images/autoclave/autoclave-machine.png",
+        gallery: [
+            { src: "/images/autoclave/autoclave-machine.png", alt: "Vertical laboratory autoclave" },
+            { src: "/images/autoclave/pressure-gauge.jpeg", alt: "Autoclave pressure gauge" },
+            { src: "/images/autoclave/safety-valve.png", alt: "Autoclave safety valve" },
+            { src: "/images/autoclave/control-panel.png", alt: "Autoclave control panel" },
+            { src: "/images/autoclave/heating-element.png", alt: "Autoclave heating element" },
+            { src: "/images/autoclave/sterilization-chamber.png", alt: "Sterilization chamber" },
+            { src: "/images/autoclave/lid-cover.png", alt: "Autoclave lid and cover" },
+        ],
 
-        rating: 4.8,
-
-        price: "₹85,000",
+        // rating: 4.8,
 
         capacities: [
             {
-                name: "25 Litre",
+                name: "35 Litre",
                 price: "₹65,000",
-            },
-            {
-                name: "50 Litre",
-                price: "₹85,000",
+                specifications: [
+                    ["Estimated chamber internal size (diameter × depth)", "Approx. Ø350 × 365 mm (about 35 L geometric volume)"],
+                    ["Estimated overall size (W × D × H)", "Approx. 550 × 550 × 900 mm"],
+                ],
             },
             {
                 name: "100 Litre",
+                price: "₹85,000",
+                specifications: [
+                    ["Estimated chamber internal size (diameter × depth)", "Approx. Ø500 × 510 mm (about 100 L geometric volume)"],
+                    ["Estimated overall size (W × D × H)", "Approx. 700 × 700 × 1,100 mm"],
+                ],
+            },
+            {
+                name: "150 Litre",
                 price: "₹1,25,000",
+                specifications: [
+                    ["Estimated chamber internal size (diameter × depth)", "Approx. Ø550 × 630 mm (about 150 L geometric volume)"],
+                    ["Estimated overall size (W × D × H)", "Approx. 800 × 800 × 1,250 mm"],
+                ],
             },
         ],
 
@@ -57,11 +70,6 @@ const products = [
             "Designed for reliable steam sterilization of laboratory glassware, instruments and heat-resistant materials.",
     },
 
-
-    // ------------------------------------------------
-    // BOD INCUBATOR
-    // ------------------------------------------------
-
     {
         id: "bod-incubator",
         category: "BOD Incubators",
@@ -72,25 +80,45 @@ const products = [
         shortDescription:
             "Precision temperature-controlled incubator for BOD testing, microbiology and laboratory applications.",
 
-        image:
-            "https://images.unsplash.com/photo-1581093458791-9d42e3c5f3b1?auto=format&fit=crop&w=900&q=80",
+        image: "/images/bod-incubator/bod-incubator-machine.png",
+        gallery: [
+            { src: "/images/bod-incubator/bod-incubator-machine.png", alt: "BOD Incubator" },
+            { src: "/images/bod-incubator/chamber.png", alt: "BOD incubator chamber" },
+            { src: "/images/bod-incubator/insulated-door.png", alt: "BOD incubator insulated door" },
+            { src: "/images/bod-incubator/glass-viewing-window.png", alt: "BOD incubator glass viewing window" },
+            { src: "/images/bod-incubator/shelves-racks.png", alt: "BOD incubator shelves and racks" },
+            { src: "/images/bod-incubator/temperature-controller.png", alt: "BOD incubator temperature controller" },
+            { src: "/images/bod-incubator/temperature-sensor.png", alt: "BOD incubator temperature sensor" },
+            { src: "/images/bod-incubator/heating-element.png", alt: "BOD incubator heating element" },
+            { src: "/images/bod-incubator/control-panel.png", alt: "BOD incubator control panel" },
+        ],
 
-        rating: 4.7,
-
-        price: "₹72,000",
+        // rating: 4.7,
 
         capacities: [
             {
-                name: "90 Litre",
+                name: "100 Litre",
                 price: "₹72,000",
+                specifications: [
+                    ["Estimated usable inner chamber (W × D × H)", "Approx. 450 × 450 × 500 mm (about 101 L geometric volume)"],
+                    ["Estimated overall cabinet size (W × D × H)", "Approx. 650 × 650 × 800 mm"],
+                ],
             },
             {
                 name: "150 Litre",
                 price: "₹95,000",
+                specifications: [
+                    ["Estimated usable inner chamber (W × D × H)", "Approx. 500 × 500 × 600 mm (about 150 L geometric volume)"],
+                    ["Estimated overall cabinet size (W × D × H)", "Approx. 700 × 700 × 900 mm"],
+                ],
             },
             {
                 name: "250 Litre",
                 price: "₹1,35,000",
+                specifications: [
+                    ["Estimated usable inner chamber (W × D × H)", "Approx. 600 × 600 × 700 mm (about 252 L geometric volume)"],
+                    ["Estimated overall cabinet size (W × D × H)", "Approx. 800 × 800 × 1,000 mm"],
+                ],
             },
         ],
 
@@ -115,11 +143,6 @@ const products = [
             "Provides stable low-temperature incubation for BOD analysis and other controlled laboratory tests.",
     },
 
-
-    // ------------------------------------------------
-    // TOFU MACHINE
-    // ------------------------------------------------
-
     {
         id: "tofu-machine",
         category: "Food Processing Machines",
@@ -130,25 +153,38 @@ const products = [
         shortDescription:
             "Commercial tofu processing machine for efficient soy milk and tofu production.",
 
-        image:
-            "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
+        image: "/images/tofu-machine/tofu-machine-line.jpg",
+        gallery: [
+            { src: "/images/tofu-machine/tofu-machine-line.jpg", alt: "Tofu processing machine line" },
+            { src: "/images/tofu-machine/feed-hopper.png", alt: "Soybean feed hopper" },
+            { src: "/images/tofu-machine/grinder.png", alt: "Soybean grinder" },
+            { src: "/images/tofu-machine/cooking-tank.png", alt: "Tofu cooking tank" },
+            { src: "/images/tofu-machine/storage-tank.png", alt: "Soy milk storage tank" },
+            { src: "/images/tofu-machine/steam-boiler.png", alt: "Steam boiler" },
+            { src: "/images/tofu-machine/hydraulic-press.png", alt: "Tofu hydraulic press" },
+            { src: "/images/tofu-machine/tofu-mold.png", alt: "Tofu mould and cutting table" },
+            { src: "/images/tofu-machine/control-panel.png", alt: "Tofu machine control panel" },
+            { src: "/images/tofu-machine/air-compressor.png", alt: "Air compressor" },
+            { src: "/images/tofu-machine/valve-piping.png", alt: "Tofu line valves and piping" },
+        ],
 
-        rating: 4.9,
-
-        price: "₹1,45,000",
+        // rating: 4.9,
 
         capacities: [
             {
-                name: "20 Kg / Batch",
+                name: "25 Kg / Batch",
                 price: "₹1,45,000",
+                specifications: [["Estimated processing line footprint (L × W × H)", "Approx. 4,000 × 1,600 × 2,400 mm"]],
             },
             {
                 name: "50 Kg / Batch",
                 price: "₹2,10,000",
+                specifications: [["Estimated processing line footprint (L × W × H)", "Approx. 5,500 × 2,000 × 2,600 mm"]],
             },
             {
                 name: "100 Kg / Batch",
                 price: "₹3,50,000",
+                specifications: [["Estimated processing line footprint (L × W × H)", "Approx. 7,500 × 2,400 × 3,000 mm"]],
             },
         ],
 
@@ -173,11 +209,6 @@ const products = [
             "A modular tofu processing solution suitable for small businesses, food startups and commercial production.",
     },
 
-
-    // ------------------------------------------------
-    // CURD INCUBATOR
-    // ------------------------------------------------
-
     {
         id: "curd-incubator",
         category: "Curd Making Incubators",
@@ -188,25 +219,45 @@ const products = [
         shortDescription:
             "Temperature-controlled curd incubation chamber for dairy shops, food businesses and laboratories.",
 
-        image:
-            "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=900&q=80",
+        image: "/images/curd-incubator/curd-incubator-machine.png",
+        gallery: [
+            { src: "/images/curd-incubator/curd-incubator-machine.png", alt: "Curd making incubator" },
+            { src: "/images/curd-incubator/chamber.png", alt: "Incubator chamber" },
+            { src: "/images/curd-incubator/insulated-door.png", alt: "Insulated door" },
+            { src: "/images/curd-incubator/glass-viewing-window.png", alt: "Glass viewing window" },
+            { src: "/images/curd-incubator/shelves-racks.png", alt: "Incubator shelves and racks" },
+            { src: "/images/curd-incubator/temperature-controller.png", alt: "Temperature controller" },
+            { src: "/images/curd-incubator/temperature-sensor.png", alt: "Temperature sensor" },
+            { src: "/images/curd-incubator/heating-element.png", alt: "Heating element" },
+            { src: "/images/curd-incubator/control-panel.png", alt: "Incubator control panel" },
+        ],
 
-        rating: 4.8,
-
-        price: "₹58,000",
+        // rating: 4.8,
 
         capacities: [
             {
-                name: "50 Litre",
-                price: "₹58,000",
-            },
-            {
                 name: "100 Litre",
-                price: "₹78,000",
+                price: "₹58,000",
+                specifications: [
+                    ["Estimated usable inner chamber (W × D × H)", "Approx. 500 × 500 × 400 mm (about 100 L geometric volume)"],
+                    ["Estimated overall cabinet size (W × D × H)", "Approx. 700 × 700 × 650 mm"],
+                ],
             },
             {
                 name: "200 Litre",
+                price: "₹78,000",
+                specifications: [
+                    ["Estimated usable inner chamber (W × D × H)", "Approx. 600 × 600 × 560 mm (about 202 L geometric volume)"],
+                    ["Estimated overall cabinet size (W × D × H)", "Approx. 800 × 800 × 810 mm"],
+                ],
+            },
+            {
+                name: "300 Litre",
                 price: "₹1,15,000",
+                specifications: [
+                    ["Estimated usable inner chamber (W × D × H)", "Approx. 700 × 700 × 620 mm (about 304 L geometric volume)"],
+                    ["Estimated overall cabinet size (W × D × H)", "Approx. 900 × 900 × 870 mm"],
+                ],
             },
         ],
 

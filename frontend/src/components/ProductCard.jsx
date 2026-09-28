@@ -1,76 +1,22 @@
 import { Link } from "react-router-dom";
 
 function ProductCard({ product }) {
-
   return (
-
-    <article className="product-card">
-
-
+    <Link className="product-card" to={`/product/${product.id}`}>
       <div className="product-image-wrap">
-
-        <span className="badge">
-          Made in India
-        </span>
-
-        <img
-          src={product.image}
-          alt={product.title}
-        />
-
+        <span className="badge">{product.category}</span>
+        <img src={product.image} alt={product.title} loading="lazy"/>
+        <span className="product-open">↗</span>
+        <span className="product-image-label">PRODUCT OVERVIEW</span>
       </div>
-
-
       <div className="product-info">
-
-
-        <div className="rating">
-
-          ★ ★ ★ ★ ★
-
-          <span>
-            {product.rating}
-          </span>
-
-        </div>
-
-
-        <h3>
-          {product.title}
-        </h3>
-
-
-        <p>
-          {product.shortDescription}
-        </p>
-
-
-        <div className="price-row">
-
-          <strong>
-            {product.price}
-          </strong>
-
-          <span>
-            Enquire
-          </span>
-
-        </div>
-
-
-        <Link
-          className="view-btn"
-          to={`/product/${product.id}`}
-        >
-
-          View Details →
-
-        </Link>
-
+        <div className="product-meta"><span>✓ Configurable</span><span>◇ {product.capacities.length} sizes</span></div>
+        <h3>{product.title}</h3>
+        <p>{product.shortDescription}</p>
+        <div className="product-capacities"><small>{product.selectedCapacity ? "SELECTED CAPACITY" : "CAPACITY OPTIONS"}</small><div>{(product.selectedCapacity ? [product.selectedCapacity] : product.capacities.slice(0, 3)).map((capacity) => <span key={capacity.name}>{capacity.name}</span>)}</div></div>
+        <div className="product-card-footer"><b>{product.selectedCapacity?.price || product.price || "Price on request"}</b><span>View machine ↗</span></div>
       </div>
-
-    </article>
-
+    </Link>
   );
 }
 

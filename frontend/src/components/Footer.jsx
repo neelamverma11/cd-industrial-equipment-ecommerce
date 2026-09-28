@@ -26,19 +26,19 @@ function Footer() {
           Categories
         </h3>
 
-        <Link to="/category/autoclave">
+        <Link to="/product/autoclave">
           Autoclaves
         </Link>
 
-        <Link to="/category/bod-incubator">
+        <Link to="/product/bod-incubator">
           BOD Incubators
         </Link>
 
-        <Link to="/category/tofu-machine">
+        <Link to="/product/tofu-machine">
           Tofu Machines
         </Link>
 
-        <Link to="/category/curd-incubator">
+        <Link to="/product/curd-incubator">
           Curd Incubators
         </Link>
 
@@ -73,11 +73,11 @@ function Footer() {
         </h3>
 
         <p>
-          📞 +91 98765 43210
+          📞 +91 7206751771
         </p>
 
         <p>
-          ✉ support@machinemart.in
+          ✉ neelam.vma10@gmail.com
         </p>
 
       </div>

@@ -1,0 +1,83 @@
+{
+  "id": "autoclave",
+  "category": "Autoclaves",
+  "title": "Vertical Laboratory Autoclave",
+  "capacity": "35 Litre",
+  "price": "₹65,000",
+  "shortDescription": "High quality steam sterilizer for laboratories, hospitals and pharmaceutical applications.",
+  "details": "Designed for reliable steam sterilization of laboratory glassware, instruments and heat-resistant materials.",
+  "specifications": [
+    [
+      "Chamber",
+      "Stainless Steel 304"
+    ],
+    [
+      "Temperature",
+      "121°C to 134°C"
+    ],
+    [
+      "Pressure",
+      "15 PSI / 30 PSI"
+    ],
+    [
+      "Power Supply",
+      "230V AC"
+    ],
+    [
+      "Control",
+      "Digital PID Controller"
+    ],
+    [
+      "Application",
+      "Laboratory / Pharma / Hospital"
+    ],
+    [
+      "Estimated chamber internal size (diameter × depth)",
+      "Approx. Ø350 × 365 mm (about 35 L geometric volume)"
+    ],
+    [
+      "Estimated overall size (W × D × H)",
+      "Approx. 550 × 550 × 900 mm"
+    ]
+  ],
+  "components": [
+    "SS Chamber",
+    "Pressure Gauge",
+    "Safety Valve",
+    "Digital Controller",
+    "Heating Element"
+  ],
+  "imageNote": null,
+  "gallery": [
+    {
+      "src": "/catalog/autoclave/35-litre/images/autoclave-machine.png",
+      "alt": "Vertical laboratory autoclave"
+    },
+    {
+      "src": "/catalog/autoclave/35-litre/images/pressure-gauge.jpeg",
+      "alt": "Autoclave pressure gauge"
+    },
+    {
+      "src": "/catalog/autoclave/35-litre/images/safety-valve.png",
+      "alt": "Autoclave safety valve"
+    },
+    {
+      "src": "/catalog/autoclave/35-litre/images/control-panel.png",
+      "alt": "Autoclave control panel"
+    },
+    {
+      "src": "/catalog/autoclave/35-litre/images/heating-element.png",
+      "alt": "Autoclave heating element"
+    },
+    {
+      "src": "/catalog/autoclave/35-litre/images/sterilization-chamber.png",
+      "alt": "Sterilization chamber"
+    },
+    {
+      "src": "/catalog/autoclave/35-litre/images/lid-cover.png",
+      "alt": "Autoclave lid and cover"
+    }
+  ],
+  "specificationDocument": "/catalog/autoclave/35-litre/specification.docx",
+  "dimensionNotice": "Estimated dimensions are illustrative planning values only. Confirm final dimensions and ratings with the manufacturer before ordering or installation."
+}

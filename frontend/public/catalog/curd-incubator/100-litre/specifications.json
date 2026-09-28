@@ -1,0 +1,91 @@
+{
+  "id": "curd-incubator",
+  "category": "Curd Making Incubators",
+  "title": "Commercial Curd Making Incubator",
+  "capacity": "100 Litre",
+  "price": "₹58,000",
+  "shortDescription": "Temperature-controlled curd incubation chamber for dairy shops, food businesses and laboratories.",
+  "details": "Built to maintain consistent incubation temperature for uniform curd setting and repeatable production.",
+  "specifications": [
+    [
+      "Temperature",
+      "30°C to 50°C"
+    ],
+    [
+      "Body",
+      "Powder Coated / SS Option"
+    ],
+    [
+      "Controller",
+      "Digital Temperature Controller"
+    ],
+    [
+      "Insulation",
+      "PUF"
+    ],
+    [
+      "Supply",
+      "230V AC"
+    ],
+    [
+      "Application",
+      "Dairy / Food Industry"
+    ],
+    [
+      "Estimated usable inner chamber (W × D × H)",
+      "Approx. 500 × 500 × 400 mm (about 100 L geometric volume)"
+    ],
+    [
+      "Estimated overall cabinet size (W × D × H)",
+      "Approx. 700 × 700 × 650 mm"
+    ]
+  ],
+  "components": [
+    "Insulated Chamber",
+    "Digital Controller",
+    "Heating System",
+    "Trays",
+    "Door"
+  ],
+  "imageNote": null,
+  "gallery": [
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/curd-incubator-machine.png",
+      "alt": "Curd making incubator"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/chamber.png",
+      "alt": "Incubator chamber"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/insulated-door.png",
+      "alt": "Insulated door"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/glass-viewing-window.png",
+      "alt": "Glass viewing window"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/shelves-racks.png",
+      "alt": "Incubator shelves and racks"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/temperature-controller.png",
+      "alt": "Temperature controller"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/temperature-sensor.png",
+      "alt": "Temperature sensor"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/heating-element.png",
+      "alt": "Heating element"
+    },
+    {
+      "src": "/catalog/curd-incubator/100-litre/images/control-panel.png",
+      "alt": "Incubator control panel"
+    }
+  ],
+  "specificationDocument": "/catalog/curd-incubator/100-litre/specification.docx",
+  "dimensionNotice": "Estimated dimensions are illustrative planning values only. Confirm final dimensions and ratings with the manufacturer before ordering or installation."
+}
